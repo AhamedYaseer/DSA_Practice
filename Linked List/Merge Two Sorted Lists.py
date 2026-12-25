@@ -35,26 +35,30 @@ No new linked-list nodes are created apart from the constant-size dummy node. Th
 # Dummy Node / In-place merging
 # ----------------------------------
 
+# Definition for singly-linked list.
+# class ListNode(object):
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
 class Solution(object):
     def mergeTwoLists(self, list1, list2):
-
         dummy = temp = ListNode(0)
-
         current1,current2=list1,list2
-
         while current1 and current2:
-
             if current1.val<current2.val:
                 temp.next=current1
                 temp=temp.next
                 current1=current1.next
-
             else:
                 temp.next=current2
                 temp=temp.next
                 current2=current2.next
-
         while current1:
             temp.next=current1
             temp=temp.next
-            current1=current1
+            current1=current1.next
+        while current2:
+            temp.next=current2
+            temp=temp.next
+            current2=current2.next
+        return dummy.next
